@@ -124,7 +124,7 @@ var main=document.getElementById("main");main.textContent="";
 SECTIONS.forEach(function(s){
 var items=s.items.filter(function(i){return filter==="all"||i[4]===filter});
 var sec=el("section");sec.id=s.id;
-sec.appendChild(el("h2","",s.title+" ("+items.length+")"));
+sec.appendChild(el("h2","",s.title));
 sec.appendChild(el("p","desc",s.desc));
 var ul=el("ul");
 items.forEach(function(i){
