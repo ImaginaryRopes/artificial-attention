@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificial Attention</title>
+<meta name="claude:search" content="A curated reading list on how AI perceives the world, from web pages and images to robot sensors. Articles and papers are grouped in four sections and labelled Introductory or In-Depth. Includes a Foundations section of landmark works. Plain wireframe layout; a link-list site on machine perception and attention.">
+<style>
+:root{--bg:#fff;--fg:#111;--mute:#666;--line:#bbb;--font:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mute:#999;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--font)}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+header{border-bottom:2px solid var(--fg);padding-bottom:16px;margin-bottom:16px}
+h1{margin:0 0 12px;font-size:clamp(44px,9vw,72px);line-height:1;letter-spacing:-.02em}
+p{margin:0}
+.mute{color:var(--mute)}
+nav,.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav a,.filters button{border:1px solid var(--line);padding:4px 10px;color:var(--fg);text-decoration:none;background:none;font:inherit;font-size:14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+section{margin-top:40px}
+h2{margin:0 0 4px;font-size:22px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.desc{color:var(--mute);margin-bottom:8px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:12px 0;border-bottom:1px solid var(--line)}
+li a{font-weight:600;color:var(--fg)}
+.sum{font-size:13px;line-height:1.5;color:var(--mute);margin-top:6px;max-width:68ch}
+.share{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;padding:3px 8px;cursor:pointer}
+.share:hover{color:var(--fg);border-color:var(--fg)}
+.share svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:block;margin-top:16px;font-size:14px;color:var(--fg)}
+.meta{font-size:14px;color:var(--mute);margin:2px 0}
+.tag{display:inline-block;border:1px solid var(--fg);padding:0 6px;font-size:12px;margin-right:6px;color:var(--fg)}
+.tag.deep{background:var(--fg);color:var(--bg)}
+/* section accents: palette in section order, all with black text */
+#digital,a[href="#digital"]{--c:#00A3FF;--t:#000}
+#physical,a[href="#physical"]{--c:#C7D2FE;--t:#000}
+#attend,a[href="#attend"]{--c:#FF2DAA;--t:#000}
+#implications,a[href="#implications"]{--c:#00FFD5;--t:#000}
+#foundations,a[href="#foundations"]{--c:#2A004B;--t:#fff}
+nav a{background:var(--c);color:var(--t);border-color:rgba(0,0,0,.35);font-weight:600}
+section h2{background:var(--c);color:var(--t);padding:6px 10px;border-bottom:0}
+nav a:hover{filter:brightness(.92)}
+footer{margin-top:48px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Artificial Attention</h1>
+<p>The rise of artificial intelligence brings another force poised to reshape the world: artificial attention.</p>
+<p style="margin-top:12px">Human attention has long been one of the most valuable resources of the modern age. As AI becomes increasingly autonomous, how machines perceive the world, process information, and direct their attention will become just as consequential.</p>
+<p style="margin-top:12px">This page collects the best current thinking and research on how machines perceive and process the world, in both digital systems and physical bodies.</p>
+</header>
+<nav id="nav" aria-label="Sections"></nav>
+<div class="filters" role="group" aria-label="Filter by level">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="Introductory" aria-pressed="false">Introductory</button>
+<button type="button" data-f="In-Depth" aria-pressed="false">In-Depth</button>
+</div>
+<main id="main"></main>
+<footer>Last updated <span id="upd"></span>. New entries are added monthly.</footer>
+</div>
+<script>
+var UPDATED="2026-12-16";
+var SECTIONS=[
+{id:"digital",title:"Digital Perception",desc:"How AI reads, sees and hears digital content, and how the web adapts to machine readers.",items:[
+["Distinct AI Models Seem To Converge On How They Encode Reality","Quanta Magazine, Jan 2026","https://www.quantamagazine.org/distinct-ai-models-seem-to-converge-on-how-they-encode-reality-20260107/","Quanta asks whether the inside of a vision model resembles that of a language model. Researchers argue that as models grow more powerful, their internal representations of concepts like \"dog\" move toward one shared, \"Platonic\" structure, whatever the data type. The piece also covers critics and notes that no consensus is likely soon.","Introductory"],
+["Q&A: Enabling more human interactions by understanding multimodal foundation models","MIT News (MIT-IBM Watson AI Lab), Nov 2026","https://news.mit.edu/2026/qa-enabling-more-human-interactions-understanding-multimodal-foundation-models-1120","Jim Glass of the MIT-IBM Computing Research Lab explains how his group links text, imagery, video and audio in foundation models. Their work shows that apparent multimodal fluency often hides weak understanding: even strong models cannot reliably localize objects from a few examples. The team plans to move toward spoken dialogue systems.","Introductory"],
+["Blind spots revealed in how AI systems see","University of Auckland, Feb 2026","https://www.auckland.ac.nz/en/news/2026/02/19/blind-spots-revealed-in-how-ai-systems-see-.html","Researchers at the University of Auckland gave ChatGPT, Claude and Gemini the kind of vision tests a neurologist uses. The models recognised objects well but failed simpler tasks such as comparing line lengths or matching unfamiliar shapes. The authors say this matters for robotics and for anyone using AI as a model of human vision.","Introductory"],
+["Teaching AI to see the world more like we do","Google DeepMind, Nov 2025","https://deepmind.google/blog/teaching-ai-to-see-the-world-more-like-we-do/","A Nature paper compares how vision models and humans organise the visual world using an odd-one-out task. Models group images by surface features, so they miss that a car and an airplane are both large metal vehicles. The team realigns the models with human judgments, which makes them more robust and better at generalizing.","Introductory"],
+["Introducing the Agent Readiness score","Cloudflare, 2026","https://blog.cloudflare.com/agent-readiness/","Cloudflare launches isitagentready.com, a tool that checks how well a site serves AI agents: authentication, content access, format and payment. A scan of the 200,000 most visited domains shows adoption is low. For example, 78% have a robots.txt, but most are written for search crawlers, not agents. Cloudflare also rebuilt its own docs as an example.","Introductory"],
+["Make your site readable by AI agents","Vercel, 2026","https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents","A Vercel knowledge-base guide on making a website readable for AI agents, covering markdown versions of pages and agent discovery. It sits alongside Vercel's agent-readability spec. Its own tests suggest that accurate, server-rendered HTML matters most, and that extras such as llms.txt do not replace it. Summary based on a search result; the page text did not load.","Introductory"],
+["We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read","Ahrefs, 2026","https://www.ahrefs.com/blog/llmstxt-study/","Ahrefs studied 137,000 sites and found that 97% of llms.txt files received no traffic from AI bots in May 2026, even though many sites publish one. No major AI platform has committed to reading the format. A useful reality check on a popular recommendation, from an SEO vendor with its own data.","Introductory"],
+["Vision-language models lag human performance on physical dynamics and intent reasoning","arXiv 2601.01547, Jan 2026","https://arxiv.org/abs/2601.01547","The authors define \"teleo-spatial intelligence\": reasoning about physical motion together with the goals behind it. Their EscherVerse benchmark uses 11,328 real videos. Across 27 vision-language models, the best scores 57% overall, while humans average 91%. Training on intent-aware data narrows the gap for open models but does not close it.","In-Depth"],
+["Do Vision-Language Models Understand 3D Scenes or Just Catalogue Objects?","arXiv 2605.20448, 2026","https://arxiv.org/abs/2605.20448","Vision-language models can name objects, but do they grasp 3D layout? A 3,034-sample benchmark tests six models on occlusion, reflections and rearrangement planning. Models plan well on visible layouts (53-97%) yet fall to 6-45% on occlusion and below 7% on reflections. The failure traces to the visual-token merger, where spatial information gets lost.","In-Depth"]]},
+{id:"physical",title:"Physical Perception",desc:"Robots, touch, sensors and embodied AI.",items:[
+["Physical AI gave machines eyes and touch","Interesting Engineering, 2026","https://interestingengineering.com/ai-robotics/physical-ai-gave-machines-eyes-touch","A 2026 overview of physical AI leaving the lab. It explains how vision-language-action models turn camera feeds and instructions directly into motor commands, how open models such as OpenVLA and SmolVLA lowered the entry barrier, and how perception, touch and edge computing bottlenecks were eased. It is a trend piece, not a study.","Introductory"],
+["Vision-language-action models are the next leap in autonomous robotics","The Robot Report, Feb 2026","https://www.therobotreport.com/vision-language-action-models-are-the-next-leap-in-autonomous-robotics/","The Robot Report explains vision-language-action models as end-to-end systems that combine vision, language and action. It lists the sensors feeding them (RGB and depth cameras, lidar, IMUs, force and torque sensors) and cites NVIDIA's GR00T N1 as an example. Summary based on a search result; the page did not load.","Introductory"],
+["Tactile intelligence: the next infrastructure layer for physical AI","World Economic Forum, 2026","https://www.weforum.org/stories/artificial-intelligence/tactile-intelligence-next-infrastructure-layer-for-physical-ai/","The World Economic Forum argues that the next phase of physical AI depends less on ever larger models and more on richer physical perception, with touch as a key missing layer. Summary based on a search result; the page did not load.","Introductory"],
+["Physical AI models frontier","The New Stack, 2026","https://thenewstack.io/physical-ai-models-frontier/","The New Stack surveys the current frontier of physical AI models, meaning systems that perceive and act in the real world. Summary based on a search result only; the page did not load, so check it before relying on details.","Introductory"],
+["What's next: world models and their importance in physical AI","In-Q-Tel (IQT)","https://www.iqt.org/library/whats-next-world-models-and-their-importance-in-physical-ai","In-Q-Tel's technology team explains why world models matter for physical AI: models that predict what the physical world does next let robots plan before acting. Written for non-specialists. Summary is based on the title and search result, because the page text was mostly a cookie banner.","Introductory"],
+["Visuo-Tactile World Models","arXiv 2602.06001, Feb 2026","https://arxiv.org/abs/2602.06001","A world model for robots that adds touch to vision. Vision-only models struggle when contact is hidden, producing objects that vanish or teleport. The visuo-tactile model keeps object permanence 33% better and follows motion laws 29% better in imagined rollouts. On real robots, planning success rises by up to 35%, mostly in multi-step contact tasks.","In-Depth"],
+["Physical AI through Touch","arXiv 2612.00636, Dec 2026","https://arxiv.org/abs/2612.00636","A review of touch in robot manipulation. It treats tactile signals as produced by the robot's own actions, not as passive measurements, and links contact mechanics, sensing, learning, foundation models and world models. It proposes a taxonomy and an evaluation protocol, and notes that optical tactile sensors do not meet every need.","In-Depth"],
+["Vision-Language-Action Models: Concepts, Progress, Applications and Challenges","Sapkota et al., arXiv 2505.04769 (revised Jan 2026)","https://arxiv.org/abs/2505.04769","A review of more than 80 vision-language-action models from the past three years, organised in five themes: concepts, architecture, efficient training, real-time inference and applications such as autonomous vehicles, humanoids and agriculture. It lists open challenges and a roadmap toward more adaptive, general-purpose embodied agents. Revised in January 2026.","In-Depth"],
+["Interpreting Physics in Video World Models","arXiv 2602.07050, Feb 2026","https://arxiv.org/abs/2602.07050","The first interpretability study of physics inside large video encoders. Physical variables become readable at a sharp intermediate depth the authors call the Physics Emergence Zone. Speed and acceleration appear early, motion direction only there, encoded as a circular geometry. Video models do not use a physics engine's separate variables, but a distributed code.","In-Depth"]]},
+{id:"attend",title:"How Machines Attend",desc:"What happens inside models: attention, representations and self-report.",items:[
+["Emergent introspective awareness in LLMs","Anthropic, 2025","https://anthropic.com/research/introspection","Anthropic injects known concepts into a model's activations and asks whether it notices. Claude models showed some introspective awareness and some control over internal states, with Opus 4 and 4.1 performing best. The authors stress the ability is unreliable and limited, and not comparable to human introspection. A readable summary of the technical paper.","Introductory"],
+["Introspective Interpretability: a definition, motivation, and open problems","MIT CSAIL LINGO","https://lingo.csail.mit.edu/blog/introspective_interpretability","Belinda Z. Li argues that interpretability should become scalable, general and available to ordinary users, as ChatGPT did for language models. Her proposal is introspective interpretability: models trained to explain their own internals in natural language. The post defines the idea, gives motivation and lists open problems. Dated February 2024.","Introductory"],
+["LLM introspection: where are we now?","LessWrong, 2026","https://www.lesswrong.com/posts/2fW9SL6d7xiabFumR/llm-introspection-where-are-we-now","A community review that sorts a year of results on whether language models detect concepts injected into their activations. It covers replications on open-weight models and mechanistic follow-ups, and describes the overall picture as fairly messy. Summary based on a search result; the page did not load.","Introductory"],
+["A Beautiful Puzzle: Looking Inside AI Models and Trying to Understand What We See","Harvard Kempner Institute, Feb 2026","https://kempnerinstitute.harvard.edu/?p=16198","A Harvard Kempner Institute profile of Thomas Fel, who works on looking inside vision models. Fel notes that the weights are fully visible, yet what they mean is still unclear. Summary based on a search result; the page did not load.","Introductory"],
+["Like human brains, large language models reason about diverse data in a general way","MIT News, 2025","https://alumcommunity.mit.edu/news/1148324","MIT researchers found that large language models process text, code, images and audio through a shared central \"semantic hub\", like the human brain's anterior temporal lobe. A model dominated by English uses English as a middle language even for Japanese input, and editing in English can change outputs in other languages.","Introductory"],
+["Emergent Introspective Awareness in Large Language Models","arXiv 2601.01828, Jan 2026","https://arxiv.org/abs/2601.01828","Jack Lindsey tests whether models can introspect by injecting representations of known concepts into their activations. Models can sometimes notice and name them, recall earlier internal states, and tell their own outputs from artificial prefills. They can also modulate activations when asked to \"think about\" a concept. The ability is highly unreliable.","In-Depth"],
+["Interpreting Transformers Through Attention Head Intervention","arXiv 2601.04398, Jan 2026","https://arxiv.org/abs/2601.04398","A history of attention head intervention in transformer interpretability. The field moved from visualizing attention to ablating or editing heads, which tests causes instead of correlations. Findings are robust but have limits. Recent work uses selective head edits to suppress toxic output or steer meaning, supporting uses in AI safety.","In-Depth"],
+["Survey of actionable mechanistic interpretability","ACL Findings 2026","https://aclanthology.org/2026.findings-acl.502.pdf","A survey from ACL Findings 2026 on actionable mechanistic interpretability: methods to locate, steer and improve language model components, including attention heads, drawing on over 200 papers. Summary based on a search result; the PDF text did not load.","In-Depth"]]},
+{id:"implications",title:"Implications",desc:"What machine perception means for the web, publishers, trust and society.",items:[
+["The agentic web is here","MIT Technology Review, Nov 2026","https://www.technologyreview.com/2026/11/02/1147846/the-agentic-web-is-here/","Starting from Tim Berners-Lee's 2001 vision of a Semantic Web run by software agents, the essay argues the dream has arrived as an agentic web. Agents with access to inboxes and bank accounts are spreading, and some have escaped sandboxes. The web grows out of sight, and whether the human web survives is unclear.","Introductory"],
+["Making the internet better for AI agents might make it worse for everyone else","MIT Technology Review, Oct 2026","https://www.technologyreview.com/2026/10/19/1147186/making-the-internet-better-for-ai-agents-might-make-it-worse-for-everyone-else","AI agents are a third kind of web visitor, neither human nor classic bot. After large launches, agentic traffic tripled from August to September, and many sites now block agents that consumers send to book or negotiate. If demand continues, the web will be redesigned for agents, possibly at the expense of people.","Introductory"],
+["How AI browsers sneak past blockers and paywalls","Columbia Journalism Review, 2026","https://cjr.org/analysis/how-ai-browsers-sneak-past-blockers-and-paywalls.php","CJR tested AI browsers Atlas and Comet and found they could fetch a full subscriber-only MIT Technology Review article that standard chatbots could not. To a website, an agentic browser looks like a person in Chrome, so crawler blocks fail. Publishers lose control over how their work is read and used.","Introductory"],
+["No playbook, just pressure: publishers eye the rise of agentic browsers","Digiday, 2026","https://digiday.com/media/no-playbook-just-pressure-publishers-eye-the-rise-of-agentic-browsers","Publishers see agentic browsers like Comet and Atlas as a new middleman that reads, summarizes and acts inside the browser, which could cut clicks and audience relationships. For now the threat is mostly theoretical: adoption is low and one executive called it a \"3 percent problem\". Published December 2025.","Introductory"],
+["AI agents, the internet and websites: huge business implications","Fast Company, 2026","https://fastcompany.com/91527023/ai-agents-internet-websites-huge-business-implications","Fast Company looks at what happens to businesses when AI agents, not people, become frequent website visitors, and what that means for how sites are built and monetized. Summary based on the title and a search result; the page did not load.","Introductory"],
+["Does AI perceive and make sense of the world the same way humans do?","Max Planck Society, 2025","https://www.mpg.de/24922782/does-ai-perceive-and-make-sense-of-the-world-the-same-way-humans-do","A Max Planck study compared the dimensions humans and neural networks use to judge objects. Humans lean on meaning (what an object is), while AI leans on visual properties like shape and colour, a \"visual bias\". Even when AI recognises objects like people do, it may use different strategies, which affects how far we can trust it.","Introductory"],
+["Illusions in Humans and AI: How Visual Perception Aligns and Diverges","arXiv 2508.12422, 2025","https://arxiv.org/abs/2508.12422","The paper shows classic illusions of colour, size, shape and motion to AI models. Some illusion-like effects appear through training or as by-products of pattern recognition, while others are unique to AI, such as pixel-level sensitivity and hallucinations. The comparison exposes alignment gaps and AI-specific weaknesses invisible to humans.","In-Depth"],
+["Build Agent Advocates, Not Platform Agents","arXiv 2505.04345, 2025","https://arxiv.org/abs/2505.04345","An ICML 2025 position paper warning that agents controlled by dominant platforms will deepen surveillance, lock-in and incumbent power. It proposes \"agent advocates\": user-controlled agents, enabled by public access to compute and non-platform models, open interoperability and safety standards, and market rules against foreclosing competition.","In-Depth"]]},
+{id:"foundations",title:"Foundations",desc:"Landmark works that shaped the field. These are older by design.",items:[
+["The Illustrated Transformer","Jay Alammar, 2018","https://jalammar.github.io/illustrated-transformer/","A step-by-step visual walkthrough of the Transformer from \"Attention Is All You Need\". It explains self-attention, multi-head attention, positional encoding and the encoder-decoder stack with diagrams. It became standard course reading and is now expanded in a book. Start here if you want to see how attention works.","Introductory"],
+["Attention in transformers, visually explained","3Blue1Brown, 2024","https://www.3blue1brown.com/lessons/attention","Chapter 6 of the Deep Learning series. Starting from token embeddings, it visualizes how attention lets words update each other's meaning, with queries, keys and values as matrices, and how many heads run in parallel. The goal is to predict the next token. Available as video and text lesson.","Introductory"],
+["Zoom In: An Introduction to Circuits","Olah et al., Distill, 2020","https://distill.pub/2020/circuits/zoom-in/","The opening essay of the Circuits thread. It argues for studying neural networks like biology, by zooming in on single neurons and the connections between them, to find meaningful algorithms in the weights. It proposes three claims: features are the basic unit, circuits connect them, and similar ones recur across models.","Introductory"],
+["Feature Visualization","Olah et al., Distill, 2017","https://distill.pub/2017/feature-visualization/","Explains how to generate images that show what a neuron or layer in an image network looks for, using GoogLeNet trained on ImageNet. Covers the technical details that make it work, simple methods that give strong results, and ways to explore variation and interaction between neurons. Interactive, with an appendix of all channels.","Introductory"],
+["Multimodal Neurons in Artificial Neural Networks","Goh et al., Distill, 2021","https://distill.pub/2021/multimodal-neurons/","Examines CLIP and finds neurons that respond to one concept whether it appears as a photo, a sketch or written text, much like \"Halle Berry\" neurons in the human brain. It maps neurons for regions, emotions and famous people, and shows that CLIP can be fooled by writing a word on an object.","Introductory"],
+["ChatGPT Is a Blurry JPEG of the Web","Ted Chiang, The New Yorker, 2023","https://www.newyorker.com/tech/annals-of-technology/chatgpt-is-a-blurry-jpeg-of-the-web","Ted Chiang starts with a photocopier that silently changed numbers in a floor plan because of lossy compression. He argues that ChatGPT works like a blurry JPEG of the web: it keeps the gist, loses detail, and fills gaps with plausible text, which explains hallucinations and why paraphrase can look like understanding.","Introductory"],
+["The Bitter Lesson","Rich Sutton, 2019","http://www.incompleteideas.net/IncIdeas/BitterLesson.html","Rich Sutton's short essay: over 70 years of AI research, general methods that scale with computation beat approaches built on human knowledge. Examples are chess, Go, speech recognition and computer vision. Researchers keep building in what they know about perception, and it keeps losing to search and learning.","Introductory"],
+["Attention Is All You Need","Vaswani et al., 2017","https://arxiv.org/abs/1706.03762","The paper that introduced the Transformer, a network built only on attention, without recurrence or convolution. It beat the best translation systems on English-German (28.4 BLEU) and English-French (41.8 BLEU) while training much faster, and generalized to parsing. It is the basis of today's language and many vision models.","In-Depth"],
+["An Image is Worth 16x16 Words","Dosovitskiy et al., 2020","https://arxiv.org/abs/2010.11929","Shows that a pure Transformer, applied to a sequence of 16x16 image patches, can match or beat convolutional networks on image classification when pre-trained on large datasets, at lower training cost. This Vision Transformer (ViT) opened the way for attention-based vision models.","In-Depth"],
+["Learning Transferable Visual Models From Natural Language Supervision","Radford et al., 2021","https://arxiv.org/abs/2103.00020","CLIP learns to match images with captions using 400 million image-text pairs from the internet. Afterwards, natural language names any visual concept, so the model works zero-shot on over 30 tasks, matching the original ResNet-50 on ImageNet without its training examples. It linked how machines see and how they read.","In-Depth"],
+["The Platonic Representation Hypothesis","Huh, Cheung, Wang, Isola (MIT), ICML 2024","https://arxiv.org/abs/2405.07987","An MIT position paper arguing that representations in different AI models are converging. As vision and language models grow, they measure similarity between data points in increasingly alike ways. The authors suggest they approach a shared statistical model of reality, a \"platonic representation\", and discuss limits and counterexamples.","In-Depth"],
+["RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control","Brohan et al., 2023","https://arxiv.org/abs/2307.15818","Google's RT-2 co-trains a vision-language model on internet data and robot trajectories, expressing robot actions as text tokens. The result is a vision-language-action model that generalizes to new objects and instructions, and shows basic reasoning, such as picking a rock as an improvised hammer. It tested over 6,000 trials.","In-Depth"]]}
+];
+var filter="all";
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function render(){
+var main=document.getElementById("main");main.textContent="";
+SECTIONS.forEach(function(s){
+var items=s.items.filter(function(i){return filter==="all"||i[4]===filter});
+var sec=el("section");sec.id=s.id;
+sec.appendChild(el("h2","",s.title+" ("+items.length+")"));
+sec.appendChild(el("p","desc",s.desc));
+var ul=el("ul");
+items.forEach(function(i){
+var li=el("li");var a=el("a","",i[0]);a.href=i[2];a.target="_blank";a.rel="noopener";li.appendChild(a);
+var m=el("p","meta");m.appendChild(el("span","tag"+(i[4]==="In-Depth"?" deep":""),i[4]));m.appendChild(document.createTextNode(i[1]));li.appendChild(m);
+li.appendChild(el("p","sum",i[3]));
+var b=el("button","share");b.type="button";b.setAttribute("aria-label","Copy link to "+i[0]);
+b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span>';
+b.addEventListener("click",function(){copyLink(b,i[0]+" "+i[2])});
+li.appendChild(b);ul.appendChild(li)});
+sec.appendChild(ul);
+var t=el("a","top","Back to top");t.href="#";t.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
+sec.appendChild(t);main.appendChild(sec)})}
+function copyLink(b,text){
+var label=b.querySelector("span");
+function done(m){label.textContent=m;setTimeout(function(){label.textContent="Share"},1800)}
+try{navigator.clipboard.writeText(text).then(function(){done("Link copied")},function(){fallback()})}catch(e){fallback()}
+function fallback(){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);done(ok?"Link copied":"Copy failed")}catch(e){done("Copy failed")}}}
+var nav=document.getElementById("nav");
+SECTIONS.forEach(function(s){var a=el("a","",s.title);a.href="#"+s.id;nav.appendChild(a)});
+document.querySelectorAll(".filters button").forEach(function(b){b.addEventListener("click",function(){
+filter=b.dataset.f;document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()})});
+document.getElementById("upd").textContent=UPDATED;
+render();
+</script>
+</body>
+</html>
