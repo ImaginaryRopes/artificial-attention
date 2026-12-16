@@ -26,7 +26,7 @@ ul{list-style:none;margin:0;padding:0}
 li{padding:12px 0;border-bottom:1px solid var(--line)}
 li a{font-weight:600;color:var(--fg)}
 .sum{font-size:13px;line-height:1.5;color:var(--mute);margin-top:6px;max-width:68ch}
-.share{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;padding:3px 8px;cursor:pointer}
+.share{text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;padding:3px 8px;cursor:pointer}
 .share:hover{color:var(--fg);border-color:var(--fg)}
 .share svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .top{display:block;margin-top:16px;font-size:14px;color:var(--fg)}
@@ -131,18 +131,14 @@ items.forEach(function(i){
 var li=el("li");var a=el("a","",i[0]);a.href=i[2];a.target="_blank";a.rel="noopener";li.appendChild(a);
 var m=el("p","meta");m.appendChild(el("span","tag"+(i[4]==="In-Depth"?" deep":""),i[4]));m.appendChild(document.createTextNode(i[1]));li.appendChild(m);
 li.appendChild(el("p","sum",i[3]));
-var b=el("button","share");b.type="button";b.setAttribute("aria-label","Copy link to "+i[0]);
+var b=el("a","share");
+b.href="mailto:?subject="+encodeURIComponent("Artificial Attention: "+i[0])+"&body="+encodeURIComponent("Someone has shared this article with you: "+i[2]);
+b.setAttribute("aria-label","Share \""+i[0]+"\" by email");
 b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span>';
-b.addEventListener("click",function(){copyLink(b,i[0]+" "+i[2])});
 li.appendChild(b);ul.appendChild(li)});
 sec.appendChild(ul);
 var t=el("a","top","Back to top");t.href="#";t.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
 sec.appendChild(t);main.appendChild(sec)})}
-function copyLink(b,text){
-var label=b.querySelector("span");
-function done(m){label.textContent=m;setTimeout(function(){label.textContent="Share"},1800)}
-try{navigator.clipboard.writeText(text).then(function(){done("Link copied")},function(){fallback()})}catch(e){fallback()}
-function fallback(){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);done(ok?"Link copied":"Copy failed")}catch(e){done("Copy failed")}}}
 var nav=document.getElementById("nav");
 SECTIONS.forEach(function(s){var a=el("a","",s.title);a.href="#"+s.id;nav.appendChild(a)});
 document.querySelectorAll(".filters button").forEach(function(b){b.addEventListener("click",function(){
