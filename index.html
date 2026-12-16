@@ -132,7 +132,7 @@ var li=el("li");var a=el("a","",i[0]);a.href=i[2];a.target="_blank";a.rel="noope
 var m=el("p","meta");m.appendChild(el("span","tag"+(i[4]==="In-Depth"?" deep":""),i[4]));m.appendChild(document.createTextNode(i[1]));li.appendChild(m);
 li.appendChild(el("p","sum",i[3]));
 var b=el("a","share");
-b.href="mailto:?subject="+encodeURIComponent("Artificial Attention: "+i[0])+"&body="+encodeURIComponent("Someone has shared this article with you: "+i[2]);
+b.href="mailto:?subject="+encodeURIComponent("Artificial Attention: "+i[0])+"&body="+encodeURIComponent("Someone has shared this article with you: "+i[2]+"\n\nFind more articles about how AI perceives and processes information on artificialattention.com");
 b.setAttribute("aria-label","Share \""+i[0]+"\" by email");
 b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span>';
 li.appendChild(b);ul.appendChild(li)});
